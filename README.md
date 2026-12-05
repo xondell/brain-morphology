@@ -60,3 +60,17 @@ node tests/check-region-mapping.cjs
 ```
 
 Workflow [install-open-anatomy.yml](.github/workflows/install-open-anatomy.yml) можно запустить вручную. Автоматический запуск ограничен изменениями самого workflow и двух установочных скриптов; обычное изменение README не скачивает модель заново.
+
+## Локальная проверка текущей копии
+
+Из корня репозитория:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Откройте [http://127.0.0.1:8000](http://127.0.0.1:8000). Команда обслуживает статические файлы; она не запускает отдельный API или обработчик заявок.
+
+Файлы точки входа: [anatomy-fallback.js](anatomy-fallback.js) · [app.js](app.js) · [brain3d.js](brain3d.js) · [content-data.js](content-data.js) · [index.html](index.html) · [styles.css](styles.css).
+
+После правок проверьте переходы, кнопки и узкий экран. Если используются 3D-сцены, дополнительно проверьте вращение, масштаб и режим без WebGL.
